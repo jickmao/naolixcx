@@ -1,0 +1,40 @@
+<view class="container">
+  <view wx:if="{{phase === 'intro'}}" class="intro-section">
+    <view class="intro-icon">⚡</view>
+    <view class="intro-title">反应速度测试</view>
+    <view class="intro-desc">屏幕会出现不同形状，尽快点击它们！</view>
+    <view class="intro-detail">
+      <view class="tip-item">• 共20次测试</view>
+      <view class="tip-item">• 图案随机出现在屏幕不同位置</view>
+      <view class="tip-item">• 超时1秒视为失败</view>
+      <view class="tip-item">• 反应时间以毫秒记录</view>
+    </view>
+    <button class="btn-primary btn-block" bindtap="onStart">开始测试</button>
+  </view>
+
+  <view wx:if="{{phase === 'test' || phase === 'feedback' || phase === 'timeout'}}" class="test-section">
+    <view class="test-header">
+      <text class="trial-count">{{currentTrial + 1}} / {{totalTrials}}</text>
+      <text class="average-time" wx:if="{{averageTime > 0}}">平均: {{averageTime}}ms</text>
+    </view>
+
+    <view class="reaction-area">
+      <view wx:if="{{showShape}}" 
+            class="shape {{currentShape}}" 
+            style="left: {{shapePosition.left}}%; top: {{shapePosition.top}}%; width: {{shapeSize}}rpx; height: {{shapeSize}}rpx; background: {{shapeColor}};"
+            bindtap="onShapeTap">
+      </view>
+      <view wx:if="{{isWaiting}}" class="waiting-text">准备...</view>
+    </view>
+
+    <view class="feedback-area" wx:if="{{phase === 'feedback'}}">
+      <text class="feedback-time">{{lastReactionTime}}ms</text>
+      <text class="feedback-label">反应时间</text>
+    </view>
+
+    <view class="feedback-area timeout" wx:if="{{phase === 'timeout'}}">
+      <text class="feedback-time">超时!</text>
+      <text class="feedback-label">反应太慢了</text>
+    </view>
+  </view>
+</view>

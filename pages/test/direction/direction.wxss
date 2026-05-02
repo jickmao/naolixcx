@@ -1,0 +1,104 @@
+.intro-section {
+  text-align: center;
+  padding: 60rpx 40rpx;
+}
+
+.intro-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.intro-title {
+  font-size: 40rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+
+.intro-desc {
+  font-size: 28rpx;
+  color: #636E72;
+  margin-bottom: 40rpx;
+}
+
+.intro-detail {
+  text-align: left;
+  margin-bottom: 40rpx;
+}
+
+.tip-item {
+  font-size: 26rpx;
+  color: #636E72;
+  margin-bottom: 12rpx;
+}
+
+.test-section {
+  padding: 40rpx;
+}
+
+.test-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 60rpx;
+}
+
+.trial-count {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.score {
+  font-size: 28rpx;
+  color: #6C5CE7;
+}
+
+.arrows-display {
+  display: flex;
+  justify-content: center;
+  gap: 30rpx;
+  margin: 80rpx 0;
+  min-height: 120rpx;
+  align-items: center;
+}
+
+.arrow {
+  font-size: 80rpx;
+  font-weight: 700;
+  color: #2D3436;
+}
+
+.feedback-text {
+  text-align: center;
+  font-size: 36rpx;
+  font-weight: 600;
+  margin-bottom: 40rpx;
+  color: #00CEC9;
+}
+
+.button-area {
+  display: flex;
+  gap: 40rpx;
+  justify-content: center;
+}
+
+.answer-btn {
+  width: 280rpx;
+  height: 120rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.btn-left {
+  background: #00CEC9;
+}
+
+.btn-right {
+  background: #FF6B6B;
+}
+
+.btn-label {
+  font-size: 36rpx;
+  font-weight: 600;
+}

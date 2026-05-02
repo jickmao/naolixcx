@@ -1,0 +1,435 @@
+<view class="container">
+  <!-- 单项目测试结果 -->
+  <block wx:if="{{displayMode === 'single'}}">
+    <view class="result-header animate-fadeIn">
+      <view class="iq-circle" style="border-color: {{singleTestLevel.color}};">
+        <text class="iq-value" style="color: {{singleTestLevel.color}};">{{singleTestScore}}</text>
+        <text class="iq-label">标准分</text>
+      </view>
+      <view class="iq-level-badge" style="background: {{singleTestLevel.color}}20; color: {{singleTestLevel.color}};">
+        {{singleTestLevel.label}}
+      </view>
+      <text class="iq-desc">{{singleTestLevel.label}}水平 · 优于{{singleTestPercentile}}%同龄人</text>
+    </view>
+
+    <view class="percentile-section card animate-slideUp">
+      <view class="section-title text-center">人群占比</view>
+      <view class="percentile-display">
+        <view class="percentile-circle">
+          <text class="percentile-value">{{singleTestPercentile}}</text>
+          <text class="percentile-unit">百分位</text>
+        </view>
+      </view>
+      <view class="percentile-bar">
+        <view class="percentile-track">
+          <view class="percentile-fill" style="width: {{singleTestPercentile}}%; background: {{singleTestLevel.color}};"></view>
+          <view class="percentile-marker" style="left: {{singleTestPercentile}}%;"></view>
+        </view>
+        <view class="percentile-labels">
+          <text class="font-xs text-secondary">低</text>
+          <text class="font-xs text-secondary">平均</text>
+          <text class="font-xs text-secondary">高</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="trend-section card animate-slideUp" wx:if="{{recentTrend.length > 1}}">
+      <view class="section-title text-center">最近{{recentTrend.length}}次趋势</view>
+      <view class="trend-chart">
+        <view class="trend-chart-area">
+          <view class="trend-chart-grid">
+            <view class="trend-grid-line"></view>
+            <view class="trend-grid-line"></view>
+            <view class="trend-grid-line"></view>
+          </view>
+          <view class="trend-chart-points">
+            <view class="trend-point" wx:for="{{recentTrend}}" wx:key="index"
+              style="left: {{(index / (recentTrend.length - 1)) * 100}}%; bottom: {{(item.score - 5) / 90 * 100}}%;">
+              <view class="trend-dot" style="background: {{singleTestLevel.color}};"></view>
+              <text class="trend-point-val" style="color: {{singleTestLevel.color}};">{{item.score}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="trend-chart-xaxis">
+          <text wx:for="{{recentTrend}}" wx:key="index" class="trend-x-label">{{item.date}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="wrong-section card animate-slideUp" wx:if="{{singleWrongQuestion}}">
+      <view class="section-title">错题回顾</view>
+      <view class="wrong-card">
+        <text class="wrong-question">{{singleWrongQuestion.word || singleWrongQuestion.pair || singleWrongQuestion.question || ''}}</text>
+        <text class="wrong-answer font-bold text-primary">正确答案：{{singleWrongQuestion.options[singleWrongQuestion.answer] || singleWrongQuestion.options[singleWrongQuestion.answerIndex] || singleWrongQuestion.answer || ''}}</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 单维度测试结果 -->
+  <block wx:if="{{displayMode === 'dimension'}}">
+    <view class="result-header animate-fadeIn">
+      <view class="iq-circle" style="border-color: {{dimLevel.color}};">
+        <text class="iq-value" style="color: {{dimLevel.color}};">{{dimScore}}</text>
+        <text class="iq-label">标准分总分</text>
+      </view>
+      <view class="iq-level-badge" style="background: {{dimLevel.color}}20; color: {{dimLevel.color}};">
+        {{dimLevel.label}}
+      </view>
+      <text class="iq-desc">{{dimLevel.desc}}</text>
+    </view>
+
+    <view class="percentile-section card animate-slideUp" wx:if="{{dimPercentile}}">
+      <view class="section-title text-center">人群占比</view>
+      <view class="percentile-display">
+        <view class="percentile-circle">
+          <text class="percentile-value">{{dimPercentile.percentile}}</text>
+          <text class="percentile-unit">百分位</text>
+        </view>
+        <view class="percentile-info">
+          <text class="percentile-label">{{dimPercentile.label}}</text>
+          <text class="percentile-desc">{{dimPercentile.desc}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="detail-section">
+      <view class="section-title">项目得分</view>
+      <view class="detail-table card">
+        <view class="detail-header">
+          <text class="detail-col">测试项目</text>
+          <text class="detail-col text-center">标准分</text>
+          <text class="detail-col text-center">百分位</text>
+        </view>
+        <view wx:for="{{testDetails}}" wx:key="key" class="detail-row">
+          <text class="detail-col">
+            <view class="detail-dot" style="background: {{item.color}};"></view>
+            {{item.label}}
+          </text>
+          <text class="detail-col text-center font-bold" style="color: {{item.color}};">{{item.scaledScore}}</text>
+          <text class="detail-col text-center">{{item.percentile}}%</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="trend-section card animate-slideUp" wx:if="{{recentTrend.length > 1}}">
+      <view class="section-title text-center">最近{{recentTrend.length}}次趋势</view>
+      <view class="trend-chart">
+        <view class="trend-chart-area">
+          <view class="trend-chart-grid">
+            <view class="trend-grid-line"></view>
+            <view class="trend-grid-line"></view>
+            <view class="trend-grid-line"></view>
+          </view>
+          <view class="trend-chart-points">
+            <view class="trend-point" wx:for="{{recentTrend}}" wx:key="index"
+              style="left: {{(index / (recentTrend.length - 1)) * 100}}%; bottom: {{(item.score - 10) / 180 * 100}}%;">
+              <view class="trend-dot" style="background: {{dimLevel.color}};"></view>
+              <text class="trend-point-val" style="color: {{dimLevel.color}};">{{item.score}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="trend-chart-xaxis">
+          <text wx:for="{{recentTrend}}" wx:key="index" class="trend-x-label">{{item.date}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="wrong-section card animate-slideUp" wx:if="{{wrongQuestions.length > 0}}">
+      <view class="section-title">错题回顾</view>
+      <view wx:for="{{wrongQuestions}}" wx:key="testKey" class="wrong-card">
+        <text class="wrong-test-label">{{item.testLabel}}</text>
+        <text class="wrong-question">{{item.word || item.pair || item.question || ''}}</text>
+        <text class="wrong-answer font-bold text-primary">正确答案：{{item.options[item.answer] || item.options[item.answerIndex] || item.answer || ''}}</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- PK模式结果 -->
+  <block wx:if="{{displayMode === 'pk'}}">
+    <view class="result-header animate-fadeIn">
+      <view class="pk-badge">⚔️ 脑力PK</view>
+      <view class="iq-circle" style="border-color: {{iqLevel.color}};">
+        <text class="iq-value" style="color: {{iqLevel.color}};">{{fullScaleIQ}}</text>
+        <text class="iq-label">脑力值</text>
+      </view>
+      <view class="iq-level-badge" style="background: {{iqLevel.color}}20; color: {{iqLevel.color}};">
+        {{iqLevel.label}}
+      </view>
+      <text class="iq-desc">{{iqLevel.desc}}</text>
+    </view>
+
+    <!-- PK对比区域 -->
+    <view class="pk-compare-section card animate-slideUp" wx:if="{{pkComparison}}">
+      <view class="section-title text-center">PK对比</view>
+      <view class="pk-vs-row">
+        <view class="pk-vs-player pk-vs-winner">
+          <text class="pk-vs-label">🏆 胜者</text>
+          <text class="pk-vs-iq" style="color: #6C5CE7;">{{pkComparison.winner.iq}}</text>
+          <text class="pk-vs-level">{{pkComparison.winner.level}}</text>
+        </view>
+        <view class="pk-vs-center">
+          <text class="pk-vs-diff">{{pkComparison.iqDiff > 0 ? '+' : ''}}{{pkComparison.iqDiff}}</text>
+          <text class="pk-vs-text">VS</text>
+        </view>
+        <view class="pk-vs-player pk-vs-loser">
+          <text class="pk-vs-label">挑战者</text>
+          <text class="pk-vs-iq" style="color: #E17055;">{{pkComparison.loser.iq}}</text>
+          <text class="pk-vs-level">{{pkComparison.loser.level}}</text>
+        </view>
+      </view>
+
+      <view class="pk-dim-compare" wx:if="{{pkComparison.dimCompare.length > 0}}">
+        <view class="section-title" style="font-size: 26rpx;">维度对比</view>
+        <view wx:for="{{pkComparison.dimCompare}}" wx:key="key" class="pk-dim-row">
+          <text class="pk-dim-label" style="color: {{item.color}};">{{item.label}}</text>
+          <view class="pk-dim-bar-area">
+            <view class="pk-dim-bar-left">
+              <view class="pk-dim-bar-fill" style="width: {{item.winnerScore / 190 * 100}}%; background: #6C5CE7;"></view>
+            </view>
+            <view class="pk-dim-bar-right">
+              <view class="pk-dim-bar-fill" style="width: {{item.loserScore / 190 * 100}}%; background: #E17055;"></view>
+            </view>
+          </view>
+          <text class="pk-dim-score">{{item.winnerScore}} : {{item.loserScore}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 等待对手完成提示 -->
+    <view class="pk-waiting-section card animate-slideUp" wx:if="{{!pkComparison}}">
+      <view class="section-title text-center">等待对手完成</view>
+      <text class="pk-waiting-text">分享给好友，等TA完成PK后即可查看对比结果！</text>
+    </view>
+
+    <!-- 雷达图（完整/快速PK模式） -->
+    <view class="radar-section card animate-slideUp" wx:if="{{radarValues.length > 0}}">
+      <view class="section-title text-center">认知能力雷达图</view>
+      <view class="radar-chart-container">
+        <view class="radar-chart">
+          <view class="radar-grid">
+            <view class="radar-grid-line"><view class="radar-grid-inner"></view></view>
+            <view class="radar-grid-line"><view class="radar-grid-inner"></view></view>
+            <view class="radar-grid-line"><view class="radar-grid-inner"></view></view>
+            <view class="radar-grid-line"><view class="radar-grid-inner"></view></view>
+          </view>
+          <view class="radar-score-labels">
+            <view class="radar-score-label" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, 0) translateY(52rpx);">55</view>
+            <view class="radar-score-label" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, 0) translateY(105rpx);">100</view>
+            <view class="radar-score-label" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, 0) translateY(158rpx);">145</view>
+            <view class="radar-score-label" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, 0) translateY(210rpx);">190</view>
+          </view>
+          <view class="radar-data" style="clip-path: {{radarClipPath}};"></view>
+          <view class="radar-value" wx:for="{{dimensionAnalysis}}" wx:key="key"
+            style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) translate({{item.valueX}}rpx, {{item.valueY}}rpx);">
+            {{item.score}}
+          </view>
+          <view class="radar-label" wx:for="{{dimensionAnalysis}}" wx:key="key"
+            style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) translate({{item.radarX}}rpx, {{item.radarY}}rpx);">
+            {{item.label}}
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 排行榜入口（仅完整测评PK） -->
+    <view class="pk-leaderboard-entry card animate-slideUp" wx:if="{{pkType === 'full'}}" bindtap="onShowLeaderboard" hover-class="hover-active" hover-stay-time="200">
+      <view class="pk-lb-left">
+        <text class="pk-lb-icon">🏆</text>
+        <text class="pk-lb-text">脑力排行榜</text>
+      </view>
+      <text class="pk-lb-arrow">→</text>
+    </view>
+  </block>
+
+  <!-- 完整测评/快速测评结果 -->
+  <block wx:if="{{displayMode === 'full' || displayMode === 'partial'}}">
+    <view class="result-header animate-fadeIn">
+      <view class="iq-circle" style="border-color: {{iqLevel.color}};">
+        <text class="iq-value" style="color: {{iqLevel.color}};">{{fullScaleIQ}}</text>
+        <text class="iq-label">脑力值</text>
+      </view>
+      <view class="iq-level-badge" style="background: {{iqLevel.color}}20; color: {{iqLevel.color}};">
+        {{iqLevel.label}}
+      </view>
+      <text class="iq-desc">{{iqLevel.desc}}</text>
+    </view>
+
+    <view class="percentile-section card animate-slideUp" wx:if="{{percentileRank}}">
+      <view class="section-title text-center">同龄人位置</view>
+      <view class="percentile-display">
+        <view class="percentile-circle">
+          <text class="percentile-value">{{percentileRank.rank}}</text>
+          <text class="percentile-unit">百分位</text>
+        </view>
+        <view class="percentile-info">
+          <text class="percentile-label">{{percentileRank.label}}</text>
+          <text class="percentile-desc">{{percentileRank.desc}}</text>
+        </view>
+      </view>
+      <view class="percentile-bar">
+        <view class="percentile-track">
+          <view class="percentile-fill" style="width: {{percentileRank.rank}}%; background: {{iqLevel.color}};"></view>
+          <view class="percentile-marker" style="left: {{percentileRank.rank}}%;"></view>
+        </view>
+        <view class="percentile-labels">
+          <text class="font-xs text-secondary">低</text>
+          <text class="font-xs text-secondary">平均</text>
+          <text class="font-xs text-secondary">高</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="radar-section card animate-slideUp">
+      <view class="section-title text-center">认知能力雷达图</view>
+      <view class="radar-chart-container">
+        <view class="radar-chart">
+          <view class="radar-grid">
+            <view class="radar-grid-line"><view class="radar-grid-inner"></view></view>
+            <view class="radar-grid-line"><view class="radar-grid-inner"></view></view>
+            <view class="radar-grid-line"><view class="radar-grid-inner"></view></view>
+            <view class="radar-grid-line"><view class="radar-grid-inner"></view></view>
+          </view>
+          <view class="radar-score-labels">
+            <view class="radar-score-label" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, 0) translateY(52rpx);">55</view>
+            <view class="radar-score-label" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, 0) translateY(105rpx);">100</view>
+            <view class="radar-score-label" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, 0) translateY(158rpx);">145</view>
+            <view class="radar-score-label" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, 0) translateY(210rpx);">190</view>
+          </view>
+          <view class="radar-data" style="clip-path: {{radarClipPath}};"></view>
+          <view class="radar-value" wx:for="{{dimensionAnalysis}}" wx:key="key"
+            style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) translate({{item.valueX}}rpx, {{item.valueY}}rpx);">
+            {{item.score}}
+          </view>
+          <view class="radar-label" wx:for="{{dimensionAnalysis}}" wx:key="key"
+            style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) translate({{item.radarX}}rpx, {{item.radarY}}rpx);">
+            {{item.label}}
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="dimension-section">
+      <view class="section-title">维度详细分析</view>
+      <view wx:for="{{dimensionAnalysis}}" wx:key="key" class="dimension-card card">
+        <view class="dim-header">
+          <view class="dim-icon" style="background: {{item.color}}15;">
+            <image wx:if="{{item.iconType === 'image'}}" src="{{item.icon}}" mode="aspectFit" style="width: 40rpx; height: 40rpx;" />
+            <text wx:else>{{item.icon}}</text>
+          </view>
+          <view class="dim-info">
+            <text class="dim-label font-bold">{{item.label}}</text>
+            <text class="dim-desc font-xs text-secondary">{{item.desc}}</text>
+          </view>
+          <view class="dim-score">
+            <text class="dim-value font-bold" style="color: {{item.color}};">{{item.score}}</text>
+            <text class="dim-unit font-xs text-secondary">标准分总分</text>
+          </view>
+        </view>
+        <view class="dim-bar-bg">
+          <view class="dim-bar-fill" style="width: {{item.score / 190 * 100 > 100 ? 100 : item.score / 190 * 100}}%; background: {{item.color}};"></view>
+        </view>
+        <view class="dim-footer">
+          <view class="dim-level" style="color: {{item.level.color}};">{{item.level.label}}</view>
+          <view class="dim-percentile" style="color: {{item.percentile.color}};">
+            优于 {{item.percentile.percentile}}% 同龄人
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="strength-weakness-section" wx:if="{{strongestDimension && weakestDimension}}">
+      <view class="section-title">能力优势与短板</view>
+      <view class="sw-card card">
+        <view class="sw-item">
+          <view class="sw-icon">🏆</view>
+          <view class="sw-content">
+            <text class="sw-label">最强维度</text>
+            <text class="sw-value" style="color: {{strongestDimension.color}};">{{strongestDimension.label}} ({{strongestDimension.score}} 标准分)</text>
+          </view>
+        </view>
+        <view class="sw-divider"></view>
+        <view class="sw-item">
+          <view class="sw-icon">📈</view>
+          <view class="sw-content">
+            <text class="sw-label">提升空间最大</text>
+            <text class="sw-value" style="color: {{weakestDimension.color}};">{{weakestDimension.label}} ({{weakestDimension.score}} 标准分)</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="training-section" wx:if="{{brainTrainingTips.length > 0}}">
+      <view class="section-title">脑力提升建议</view>
+      <view wx:for="{{brainTrainingTips}}" wx:key="title" class="training-card card">
+        <view class="training-header">
+          <text class="training-icon">🎯</text>
+          <text class="training-title">{{item.title}}</text>
+        </view>
+        <view class="training-tips">
+          <view wx:for="{{item.tips}}" wx:for-item="tip" wx:key="*this" class="training-tip-item">
+            <text class="tip-bullet">•</text>
+            <text class="tip-text">{{tip}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 鼓励话语（所有模式都显示） -->
+  <view class="encouragement-section card animate-slideUp" wx:if="{{encouragement}}">
+    <text class="encouragement-text">✨ {{encouragement}}</text>
+  </view>
+
+  <view class="action-section" wx:if="{{displayMode !== 'pk'}}">
+    <button class="btn-secondary btn-block" open-type="share">分享结果</button>
+    <view class="btn-secondary btn-block" bindtap="onRetake" hover-class="hover-active" hover-stay-time="200">重新测评</view>
+  </view>
+
+  <view class="action-section" wx:if="{{displayMode === 'pk'}}">
+    <button class="pk-invite-btn-main" open-type="share">⚔️ 邀请好友来PK</button>
+    <view class="btn-secondary btn-block" bindtap="onRetake" hover-class="hover-active" hover-stay-time="200">返回首页</view>
+  </view>
+
+  <view class="disclaimer card">
+    <text class="font-xs text-secondary">⚠️ 本测评结果仅供参考，不构成专业心理学诊断。如需专业评估，请咨询持证心理测评师。</text>
+  </view>
+
+  <!-- 排行榜弹窗 -->
+  <view class="pk-modal-mask" wx:if="{{showLeaderboard}}" bindtap="onCloseLeaderboard"></view>
+  <view class="lb-modal {{showLeaderboard ? 'lb-modal-show' : ''}}" wx:if="{{showLeaderboard}}">
+    <view class="lb-modal-header">
+      <text class="lb-modal-title">🏆 脑力排行榜</text>
+      <view class="lb-modal-close" bindtap="onCloseLeaderboard">✕</view>
+    </view>
+
+    <view class="lb-tabs">
+      <view class="lb-tab {{leaderboardTab === 'day' ? 'lb-tab-active' : ''}}" data-tab="day" bindtap="onLeaderboardTabChange">日榜</view>
+      <view class="lb-tab {{leaderboardTab === 'week' ? 'lb-tab-active' : ''}}" data-tab="week" bindtap="onLeaderboardTabChange">周榜</view>
+      <view class="lb-tab {{leaderboardTab === 'month' ? 'lb-tab-active' : ''}}" data-tab="month" bindtap="onLeaderboardTabChange">月榜</view>
+      <view class="lb-tab {{leaderboardTab === 'year' ? 'lb-tab-active' : ''}}" data-tab="year" bindtap="onLeaderboardTabChange">年榜</view>
+    </view>
+
+    <view class="lb-my-rank" wx:if="{{myRank > 0}}">
+      <text class="lb-my-rank-text">我的排名：第{{myRank}}名</text>
+    </view>
+
+    <view class="lb-list">
+      <view wx:for="{{leaderboardList}}" wx:key="userId" class="lb-item {{index < 3 ? 'lb-item-top' : ''}}">
+        <view class="lb-rank">
+          <text wx:if="{{index === 0}}">🥇</text>
+          <text wx:elif="{{index === 1}}">🥈</text>
+          <text wx:elif="{{index === 2}}">🥉</text>
+          <text wx:else class="lb-rank-num">{{index + 1}}</text>
+        </view>
+        <view class="lb-user-info">
+          <text class="lb-user-name">用户{{item.userId}}</text>
+          <text class="lb-user-level">{{item.level}}</text>
+        </view>
+        <text class="lb-user-iq">{{item.iq}}</text>
+      </view>
+      <view wx:if="{{leaderboardList.length === 0}}" class="lb-empty">
+        <text>暂无排行数据</text>
+      </view>
+    </view>
+  </view>
+</view>

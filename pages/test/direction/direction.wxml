@@ -1,0 +1,38 @@
+<view class="container">
+  <view wx:if="{{phase === 'intro'}}" class="intro-section">
+    <view class="intro-icon">➡️</view>
+    <view class="intro-title">方向判断</view>
+    <view class="intro-desc">判断箭头中数量更多的方向</view>
+    <view class="intro-detail">
+      <view class="tip-item">• 限时1分钟</view>
+      <view class="tip-item">• 反应窗口1秒</view>
+      <view class="tip-item">• 难度递增：3→5→7个箭头</view>
+      <view class="tip-item">• 选择箭头数量更多的方向</view>
+    </view>
+    <button class="btn-primary btn-block" bindtap="onStart">开始测试</button>
+  </view>
+
+  <view wx:if="{{phase === 'test'}}" class="test-section">
+    <view class="test-header">
+      <text class="trial-count">{{currentTrial + 1}} / {{totalTrials}}</text>
+      <text class="score">对{{score}} 错{{wrongCount}}</text>
+    </view>
+
+    <view class="arrows-display" wx:if="{{showArrows}}">
+      <view wx:for="{{arrows}}" wx:key="id" class="arrow {{item.direction}}">
+        <text class="arrow-text">{{item.direction === 'left' ? '←' : '→'}}</text>
+      </view>
+    </view>
+
+    <view class="feedback-text" wx:if="{{feedback}}">{{feedback}}</view>
+
+    <view class="button-area" wx:if="{{showButtons}}">
+      <view class="answer-btn btn-left" data-answer="left" bindtap="onAnswer">
+        <text class="btn-label">← 左</text>
+      </view>
+      <view class="answer-btn btn-right" data-answer="right" bindtap="onAnswer">
+        <text class="btn-label">→ 右</text>
+      </view>
+    </view>
+  </view>
+</view>

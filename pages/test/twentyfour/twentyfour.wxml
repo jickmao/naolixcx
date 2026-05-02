@@ -1,0 +1,75 @@
+<view class="container">
+  <view wx:if="{{phase === 'intro'}}" class="intro-section">
+    <view class="intro-icon">🎯</view>
+    <view class="intro-title">二十四点挑战</view>
+    <view class="intro-desc">用加减乘除将4个数字算出24</view>
+    <view class="intro-detail">
+      <view class="tip-item">• 限时2分钟</view>
+      <view class="tip-item">• 必须用到所有4个数字</view>
+      <view class="tip-item">• 可以使用括号</view>
+      <view class="tip-item">• 每个数字只能用一次</view>
+      <view class="tip-item">• 按 = 预览结果，按提交验证答案</view>
+    </view>
+    <button class="btn-primary btn-block" bindtap="onStart">开始测试</button>
+  </view>
+
+  <view wx:if="{{phase === 'test'}}" class="test-section">
+    <view class="test-header">
+      <text class="time-left">剩余: {{timeLeft}}秒</text>
+      <text class="score">得分: {{score}}</text>
+    </view>
+
+    <view class="numbers-display">
+      <view wx:for="{{currentNumbers}}" wx:key="index" class="number-card">
+        <text class="number-text">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="expression-display">
+      <text class="expression-text {{userExpression ? '' : 'placeholder'}}">
+        {{userExpression || '输入你的算式'}}
+      </text>
+      <text wx:if="{{expressionResult}}" class="expression-result">{{expressionResult}}</text>
+    </view>
+
+    <view class="feedback-area" wx:if="{{showFeedback}}">
+      <text class="feedback-text {{isCorrect ? 'correct' : 'wrong'}}">{{feedbackText}}</text>
+    </view>
+
+    <view class="keypad">
+      <view class="keypad-row">
+        <view class="key" data-char="(" bindtap="onInput">(</view>
+        <view class="key" data-char=")" bindtap="onInput">)</view>
+        <view class="key" data-char="+" bindtap="onInput">+</view>
+        <view class="key" data-char="-" bindtap="onInput">-</view>
+      </view>
+      <view class="keypad-row">
+        <view class="key" data-char="1" bindtap="onInput" hover-class="hover-active" hover-stay-time="200">1</view>
+        <view class="key" data-char="2" bindtap="onInput" hover-class="hover-active" hover-stay-time="200">2</view>
+        <view class="key" data-char="3" bindtap="onInput" hover-class="hover-active" hover-stay-time="200">3</view>
+        <view class="key" data-char="*" bindtap="onInput" hover-class="hover-active" hover-stay-time="200">×</view>
+      </view>
+      <view class="keypad-row">
+        <view class="key" data-char="4" bindtap="onInput" hover-class="hover-active" hover-stay-time="200">4</view>
+        <view class="key" data-char="5" bindtap="onInput" hover-class="hover-active" hover-stay-time="200">5</view>
+        <view class="key" data-char="6" bindtap="onInput" hover-class="hover-active" hover-stay-time="200">6</view>
+        <view class="key" data-char="/" bindtap="onInput" hover-class="hover-active" hover-stay-time="200">÷</view>
+      </view>
+      <view class="keypad-row">
+        <view class="key" data-char="7" bindtap="onInput" hover-class="hover-active" hover-stay-time="200">7</view>
+        <view class="key" data-char="8" bindtap="onInput" hover-class="hover-active" hover-stay-time="200">8</view>
+        <view class="key" data-char="9" bindtap="onInput" hover-class="hover-active" hover-stay-time="200">9</view>
+        <view class="key" data-char="0" bindtap="onInput" hover-class="hover-active" hover-stay-time="200">0</view>
+      </view>
+      <view class="keypad-row">
+        <view class="key key-delete" bindtap="onDelete" hover-class="hover-active" hover-stay-time="200">⌫</view>
+        <view class="key key-clear" bindtap="onClear" hover-class="hover-active" hover-stay-time="200">C</view>
+        <view class="key key-equals" bindtap="onEquals" hover-class="hover-active" hover-stay-time="200">=</view>
+        <view class="key key-submit" bindtap="onSubmit" hover-class="hover-active" hover-stay-time="200">提交</view>
+      </view>
+      <view class="keypad-row">
+        <view class="key key-skip-full" bindtap="onSkip" hover-class="hover-active" hover-stay-time="200">跳过此题</view>
+      </view>
+    </view>
+  </view>
+</view>

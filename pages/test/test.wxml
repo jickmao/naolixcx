@@ -1,0 +1,58 @@
+<view class="container">
+  <view class="mode-banner" style="background: linear-gradient(135deg, {{mode === 'full' ? '#6C5CE7, #A29BFE' : '#00CEC9, #81ECEC'}});">
+    <view class="mode-icon">
+      <image wx:if="{{mode === 'full'}}" src="/images/icon_full.svg" mode="aspectFit" style="width: 60rpx; height: 60rpx;" />
+      <image wx:else src="/images/icon_quick.svg" mode="aspectFit" style="width: 60rpx; height: 60rpx;" />
+    </view>
+    <view class="mode-title">{{mode === 'full' ? '完整测评' : '快速测评'}}</view>
+    <view class="mode-desc">{{mode === 'full' ? '全面评估6大认知维度' : '快速了解核心认知能力'}}</view>
+  </view>
+
+  <view class="test-groups">
+    <view class="groups-header">
+      <text class="groups-title">测试项目</text>
+      <text class="groups-count font-xs text-secondary">{{testGroups.length}}个维度 · 共{{totalTests}}项测试</text>
+    </view>
+    <view wx:for="{{testGroups}}" wx:key="dimension" class="test-group">
+      <view class="group-header">
+        <view class="group-icon" style="background: {{item.color}}15;">
+          <image wx:if="{{item.iconType === 'image'}}" src="{{item.icon}}" mode="aspectFit" style="width: 40rpx; height: 40rpx;" />
+          <text wx:else>{{item.icon}}</text>
+        </view>
+        <view class="group-info">
+          <text class="group-label font-bold">{{item.label}}</text>
+          <text class="group-desc font-xs text-secondary">{{item.desc}}</text>
+        </view>
+      </view>
+      <view class="group-tests">
+        <view wx:for="{{item.tests}}" wx:for-item="test" wx:key="key"
+          class="test-card card"
+          data-path="{{test.path}}"
+          data-key="{{test.key}}"
+          data-dimension="{{item.dimension}}"
+          bindtap="onSingleTest"
+          hover-class="hover-active" hover-stay-time="200">
+          <view class="test-info">
+            <text class="test-label font-bold">{{test.label}}</text>
+            <view class="test-meta">
+              <text class="font-xs text-secondary">⏱ {{test.duration}}</text>
+              <text class="font-xs text-secondary">📝 {{test.questions}}题</text>
+            </view>
+          </view>
+          <view class="test-action">
+            <text class="test-go" style="color: {{item.color}}">开始 →</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="start-section">
+    <view class="btn-primary btn-block start-btn" bindtap="onStartTest">
+      {{mode === 'full' ? '开始完整测评' : '开始快速测评'}}
+    </view>
+    <view class="start-note font-xs text-secondary text-center">
+      测试过程中请保持专注，结果将自动保存
+    </view>
+  </view>
+</view>

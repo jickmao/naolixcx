@@ -1,0 +1,179 @@
+.intro-section {
+  text-align: center;
+  padding: 60rpx 40rpx;
+}
+
+.intro-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.intro-title {
+  font-size: 40rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+
+.intro-desc {
+  font-size: 28rpx;
+  color: #636E72;
+  margin-bottom: 40rpx;
+}
+
+.intro-detail {
+  text-align: left;
+  margin-bottom: 40rpx;
+}
+
+.tip-item {
+  font-size: 26rpx;
+  color: #636E72;
+  margin-bottom: 12rpx;
+}
+
+.test-section {
+  padding: 40rpx;
+}
+
+.test-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 40rpx;
+}
+
+.time-left {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #E17055;
+}
+
+.score {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #6C5CE7;
+}
+
+.numbers-display {
+  display: flex;
+  justify-content: center;
+  gap: 24rpx;
+  margin-bottom: 40rpx;
+}
+
+.number-card {
+  width: 120rpx;
+  height: 120rpx;
+  background: #6C5CE7;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.number-text {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #fff;
+}
+
+.expression-display {
+  background: #F8F9FA;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  min-height: 80rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+}
+
+.expression-text {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #2D3436;
+}
+
+.expression-text.placeholder {
+  color: #B2BEC3;
+}
+
+.expression-result {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #6C5CE7;
+}
+
+.feedback-area {
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.feedback-text {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.feedback-text.correct {
+  color: #00CEC9;
+}
+
+.feedback-text.wrong {
+  color: #FF6B6B;
+}
+
+.keypad {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.keypad-row {
+  display: flex;
+  gap: 12rpx;
+  justify-content: center;
+}
+
+.key {
+  width: 140rpx;
+  height: 100rpx;
+  background: #fff;
+  border: 2rpx solid #E8E8E8;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #2D3436;
+}
+
+.key-delete {
+  background: #FFEAA7;
+  color: #D63031;
+}
+
+.key-clear {
+  background: #FAB1A0;
+  color: #D63031;
+}
+
+.key-equals {
+  background: #74B9FF;
+  color: #fff;
+  font-size: 36rpx;
+}
+
+.key-submit {
+  background: #00CEC9;
+  color: #fff;
+  font-size: 30rpx;
+}
+
+.key-skip-full {
+  width: 100%;
+  background: #DFE6E9;
+  color: #636E72;
+  font-size: 28rpx;
+}

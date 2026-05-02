@@ -1,0 +1,47 @@
+<view class="container">
+  <view wx:if="{{phase === 'intro'}}" class="intro-section">
+    <view class="intro-icon">🔢</view>
+    <view class="intro-title">九宫格序记忆</view>
+    <view class="intro-desc">记住每个数字首次出现的位置，判断当前位置是否与首次位置相同</view>
+    <view class="intro-detail">
+      <view class="tip-item">• 前5次为练习轮，无需作答</view>
+      <view class="tip-item">• 从第6次开始正式测试</view>
+      <view class="tip-item">• 记住每个数字首次出现的九宫格位置</view>
+      <view class="tip-item">• 数字出现在首次位置 → 选"是"</view>
+      <view class="tip-item">• 新数字出现在新位置 → 选"是"</view>
+      <view class="tip-item">• 其他情况 → 选"否"</view>
+      <view class="tip-item">• 限时60秒，每轮呈现1秒，1秒作答</view>
+      <view class="tip-item">• 共35次测试</view>
+    </view>
+    <button class="btn-primary btn-block" bindtap="onStart">开始测试</button>
+  </view>
+
+  <view wx:if="{{phase === 'test'}}" class="test-section">
+    <view class="test-header">
+      <text class="time-left">剩余: {{timeLeft}}秒</text>
+      <text class="score">得分: {{score}}</text>
+    </view>
+
+    <view class="grid-container">
+      <view wx:for="{{grid}}" wx:key="*this"
+            class="grid-cell {{index === activePosition && showNumber ? 'active' : ''}}">
+        <text wx:if="{{index === activePosition && showNumber}}" class="grid-number">{{activeNumber}}</text>
+      </view>
+    </view>
+
+    <view class="feedback-text" wx:if="{{feedback}}">{{feedback}}</view>
+
+    <view class="button-area" wx:if="{{showButtons}}">
+      <view class="answer-btn btn-same" data-answer="same" bindtap="onAnswer"
+            hover-class="hover-active" hover-stay-time="200">
+        <text class="btn-label">是</text>
+        <text class="btn-desc">位置相同</text>
+      </view>
+      <view class="answer-btn btn-different" data-answer="different" bindtap="onAnswer"
+            hover-class="hover-active" hover-stay-time="200">
+        <text class="btn-label">否</text>
+        <text class="btn-desc">位置不同</text>
+      </view>
+    </view>
+  </view>
+</view>

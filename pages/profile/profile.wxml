@@ -1,0 +1,104 @@
+<view class="container">
+  <view class="profile-header card-elevated">
+    <view class="avatar-section">
+      <view class="avatar-icon">🧠</view>
+      <view class="avatar-info">
+        <text class="nickname font-bold">{{profile.nickname || '匿名用户'}}</text>
+        <text class="font-xs text-secondary">{{settings.anonymousMode ? '匿名模式已开启' : '匿名模式已关闭'}}</text>
+      </view>
+    </view>
+    <view class="profile-stats">
+      <view class="p-stat">
+        <text class="p-stat-value text-primary font-bold">{{profile.totalTests || 0}}</text>
+        <text class="p-stat-label font-xs text-secondary">测评次数</text>
+      </view>
+      <view class="p-stat">
+        <text class="p-stat-value text-accent font-bold">{{profile.bestIQ || 0}}</text>
+        <text class="p-stat-label font-xs text-secondary">最佳脑力值</text>
+      </view>
+      <view class="p-stat">
+        <text class="p-stat-value text-teal font-bold">{{profile.streakDays || 0}}</text>
+        <text class="p-stat-label font-xs text-secondary">连续天数</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="settings-section">
+    <view class="section-title">设置</view>
+
+    <view class="setting-item card">
+      <view class="setting-info">
+        <text class="setting-icon">🔊</text>
+        <text class="setting-label">音效</text>
+      </view>
+      <view class="setting-toggle {{settings.soundEnabled ? 'toggle-on' : 'toggle-off'}}" bindtap="onToggleSound">
+        <view class="toggle-dot"></view>
+      </view>
+    </view>
+
+    <view class="setting-item card">
+      <view class="setting-info">
+        <text class="setting-icon">📳</text>
+        <text class="setting-label">震动反馈</text>
+      </view>
+      <view class="setting-toggle {{settings.vibrationEnabled ? 'toggle-on' : 'toggle-off'}}" bindtap="onToggleVibration">
+        <view class="toggle-dot"></view>
+      </view>
+    </view>
+
+    <view class="setting-item card">
+      <view class="setting-info">
+        <text class="setting-icon">🔒</text>
+        <text class="setting-label">匿名模式</text>
+      </view>
+      <view class="setting-toggle {{settings.anonymousMode ? 'toggle-on' : 'toggle-off'}}" bindtap="onToggleAnonymous">
+        <view class="toggle-dot"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="other-section">
+    <view class="section-title">其他</view>
+
+    <view class="other-item card" bindtap="onShowAbout">
+      <view class="setting-info">
+        <text class="setting-icon">ℹ️</text>
+        <text class="setting-label">关于</text>
+      </view>
+      <text class="other-arrow">›</text>
+    </view>
+
+    <view class="other-item card" bindtap="onFeedback">
+      <view class="setting-info">
+        <text class="setting-icon">💬</text>
+        <text class="setting-label">意见反馈</text>
+      </view>
+      <text class="other-arrow">›</text>
+    </view>
+
+    <view class="other-item card" bindtap="onResetData">
+      <view class="setting-info">
+        <text class="setting-icon">🗑️</text>
+        <text class="setting-label danger-text">重置数据</text>
+      </view>
+      <text class="other-arrow">›</text>
+    </view>
+  </view>
+
+  <view wx:if="{{aboutVisible}}" class="about-section card animate-slideUp">
+    <view class="about-title font-bold">智趣测评 v{{version}}</view>
+    <view class="about-content">
+      <text class="font-sm text-secondary">基于韦氏成人智力量表（WAIS）框架设计的娱乐化认知测评工具。</text>
+    </view>
+    <view class="about-content">
+      <text class="font-sm text-secondary">测试维度包括：言语理解、知觉推理、工作记忆、处理速度。</text>
+    </view>
+    <view class="about-content">
+      <text class="font-xs text-secondary">⚠️ 本应用仅供娱乐参考，不构成专业心理学诊断。</text>
+    </view>
+  </view>
+
+  <view class="footer text-center">
+    <text class="font-xs text-secondary">智趣测评 v{{version}} · 隐私优先 · 本地存储</text>
+  </view>
+</view>

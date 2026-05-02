@@ -1,0 +1,160 @@
+.intro-section {
+  text-align: center;
+  padding: 60rpx 20rpx;
+}
+
+.intro-icon {
+  font-size: 100rpx;
+  margin-bottom: 20rpx;
+}
+
+.intro-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #2D3436;
+  margin-bottom: 16rpx;
+}
+
+.intro-desc {
+  font-size: 28rpx;
+  color: #636E72;
+  margin-bottom: 30rpx;
+  line-height: 1.6;
+}
+
+.intro-tips {
+  text-align: left;
+  margin-bottom: 40rpx;
+}
+
+.tip-item {
+  font-size: 26rpx;
+  color: #636E72;
+  padding: 8rpx 0;
+  line-height: 1.6;
+}
+
+.test-section {
+  padding: 20rpx;
+}
+
+.test-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.timer {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #2D3436;
+}
+
+.timer-warning {
+  color: #E17055;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.score-display {
+  font-size: 26rpx;
+  color: #636E72;
+}
+
+.symbol-card {
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.target-section {
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+
+.target-label {
+  font-size: 24rpx;
+  color: #636E72;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.target-symbol {
+  font-size: 80rpx;
+  line-height: 1;
+}
+
+.search-section {
+  text-align: center;
+  padding-top: 20rpx;
+}
+
+.search-label {
+  font-size: 24rpx;
+  color: #636E72;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.search-symbols {
+  display: flex;
+  justify-content: center;
+  gap: 20rpx;
+}
+
+.search-symbol {
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  background: #F8F9FA;
+  border-radius: 12rpx;
+}
+
+.answer-buttons {
+  display: flex;
+  gap: 20rpx;
+}
+
+.answer-btn {
+  flex: 1;
+  height: 120rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  transition: transform 0.1s;
+}
+
+.answer-icon {
+  font-size: 40rpx;
+  margin-bottom: 4rpx;
+}
+
+.btn-yes {
+  background: rgba(0, 206, 201, 0.1);
+  color: #00CEC9;
+}
+
+.btn-no {
+  background: rgba(253, 121, 168, 0.1);
+  color: #FD79A8;
+}
+
+.btn-flash-green {
+  background: rgba(0, 206, 201, 0.3);
+}
+
+.btn-flash-red {
+  background: rgba(253, 121, 168, 0.3);
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}

@@ -1,0 +1,14 @@
+<view class="radar-container">
+  <view class="radar-simple">
+    <view class="radar-center"></view>
+    <view class="radar-axis axis-1"></view>
+    <view class="radar-axis axis-2"></view>
+    <view class="radar-axis axis-3"></view>
+    <view class="radar-axis axis-4"></view>
+    <view class="radar-polygon" style="clip-path: {{polygonPath}};"></view>
+    <view class="radar-label label-1">{{labels[0]}}</view>
+    <view class="radar-label label-2">{{labels[1]}}</view>
+    <view class="radar-label label-3">{{labels[2]}}</view>
+    <view class="radar-label label-4">{{labels[3]}}</view>
+  </view>
+</view>

@@ -1,0 +1,50 @@
+<view class="container">
+  <view wx:if="{{phase === 'intro'}}" class="intro-section">
+    <view class="intro-icon">🧩</view>
+    <view class="intro-title">空间感知</view>
+    <view class="intro-desc">判断目标卡片与哪张参考卡片最接近</view>
+    <view class="intro-detail">
+      <view class="tip-item">• 4张固定参考卡片（数量、颜色、形状均不同）</view>
+      <view class="tip-item">• 参考卡片在整个测试过程中保持不变</view>
+      <view class="tip-item">• 每道题随机出现1张目标卡片</view>
+      <view class="tip-item">• 选择与目标卡片最接近的参考卡片</view>
+      <view class="tip-item">• 匹配规则：相同属性越多越接近</view>
+      <view class="tip-item">• 优先级：形状 > 颜色 > 数量</view>
+      <view class="tip-item">• 限时1分钟，每道题反应时间2秒</view>
+    </view>
+    <button class="btn-primary btn-block" bindtap="onStart">开始测试</button>
+  </view>
+
+  <view wx:if="{{phase === 'test'}}" class="test-section">
+    <view class="test-header">
+      <text class="time-left">剩余: {{timeLeft}}秒</text>
+      <text class="score">对{{score}} 错{{wrongCount}}</text>
+    </view>
+
+    <view class="target-area" wx:if="{{targetCard}}">
+      <text class="target-label">目标卡片</text>
+      <view class="target-card">
+        <view class="card-shapes">
+          <view wx:for="{{targetCard.number}}" wx:for-item="n" wx:key="n" 
+                class="card-shape {{targetCard.shape}} {{targetCard.color}}"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="reference-label">选择最接近的参考卡片（固定不变）：</view>
+
+    <view class="cards-grid" wx:if="{{showCards}}">
+      <view wx:for="{{fixedCards}}" wx:key="id" 
+            class="card-item {{item.highlight ? 'highlight' : ''}} {{item.selected ? 'selected' : ''}}"
+            data-index="{{index}}"
+            bindtap="onCardTap">
+        <view class="card-shapes">
+          <view wx:for="{{item.number}}" wx:for-item="n" wx:key="n" 
+                class="card-shape {{item.shape}} {{item.color}}"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="feedback-text" wx:if="{{feedback}}">{{feedback}}</view>
+  </view>
+</view>

@@ -1,0 +1,140 @@
+.profile-header {
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.avatar-section {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin-bottom: 24rpx;
+}
+
+.avatar-icon {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6C5CE7, #A29BFE);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 50rpx;
+  flex-shrink: 0;
+}
+
+.avatar-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.nickname {
+  font-size: 34rpx;
+}
+
+.profile-stats {
+  display: flex;
+  justify-content: space-around;
+  padding-top: 20rpx;
+  border-top: 2rpx solid #F0F0F0;
+}
+
+.p-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+}
+
+.p-stat-value {
+  font-size: 36rpx;
+}
+
+.p-stat-label {
+  font-size: 22rpx;
+}
+
+.settings-section,
+.other-section {
+  margin-bottom: 20rpx;
+}
+
+.setting-item,
+.other-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx;
+  margin-bottom: 8rpx;
+}
+
+.setting-info {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.setting-icon {
+  font-size: 32rpx;
+}
+
+.setting-label {
+  font-size: 28rpx;
+  color: #2D3436;
+}
+
+.danger-text {
+  color: #E17055;
+}
+
+.setting-toggle {
+  width: 80rpx;
+  height: 44rpx;
+  border-radius: 22rpx;
+  padding: 4rpx;
+  transition: background 0.3s;
+  display: flex;
+  align-items: center;
+}
+
+.toggle-on {
+  background: #6C5CE7;
+  justify-content: flex-end;
+}
+
+.toggle-off {
+  background: #DDD;
+  justify-content: flex-start;
+}
+
+.toggle-dot {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.1);
+}
+
+.other-arrow {
+  font-size: 32rpx;
+  color: #B2BEC3;
+}
+
+.about-section {
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.about-title {
+  font-size: 30rpx;
+  margin-bottom: 12rpx;
+}
+
+.about-content {
+  margin-bottom: 8rpx;
+  line-height: 1.6;
+}
+
+.footer {
+  padding: 40rpx 0;
+}

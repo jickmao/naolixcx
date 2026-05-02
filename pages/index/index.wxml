@@ -1,0 +1,149 @@
+<view class="container">
+  <view class="hero-section animate-fadeIn">
+    <view class="hero-icon">🧠</view>
+    <view class="hero-title">智趣测评</view>
+    <view class="hero-subtitle">基于WAIS框架的多维认知能力测试</view>
+  </view>
+
+  <view wx:if="{{hasHistory}}" class="latest-card card-elevated animate-slideUp">
+    <view class="latest-header">
+      <text class="latest-label">最近测评</text>
+      <text class="latest-time font-xs text-secondary">{{profile.lastTestDate}}</text>
+    </view>
+    <view class="latest-body">
+      <view class="iq-display">
+        <text class="iq-number" style="color: {{iqLevel.color}}">{{latestIQ}}</text>
+        <text class="iq-unit">脑力值</text>
+      </view>
+      <view class="iq-level" style="background: {{iqLevel.color}}20; color: {{iqLevel.color}}">
+        {{iqLevel.label}}
+      </view>
+    </view>
+    <view class="latest-action" bindtap="onViewLatestResult" hover-class="hover-active" hover-stay-time="200">
+      <text class="latest-action-text">查看详情 →</text>
+    </view>
+  </view>
+
+  <view class="action-section animate-slideUp">
+    <view class="action-btn-full" bind:tap="onStartFullTest" hover-class="hover-active" hover-stay-time="200">
+      <image class="action-icon-image" src="/images/icon_full.svg" mode="aspectFit" style="width: 36rpx; height: 36rpx; margin-right: 12rpx;" />
+      <text>完整测评</text>
+    </view>
+    <view class="action-desc">6大维度 · 12项测试 · 约12分钟</view>
+    <view class="action-btn-quick" bind:tap="onStartQuickTest" hover-class="hover-active" hover-stay-time="200">
+      <image class="action-icon-image" src="/images/icon_quick.svg" mode="aspectFit" style="width: 36rpx; height: 36rpx; margin-right: 12rpx;" />
+      <text>快速测评</text>
+    </view>
+    <view class="action-desc">6项核心测试 · 约6分钟</view>
+    <view class="pk-btn-wrapper">
+      <view class="action-btn-pk" bind:tap="onStartPK" hover-class="hover-active" hover-stay-time="200">
+        <text>⚔️ 脑力PK</text>
+      </view>
+      <view class="action-desc">邀请好友一起挑战</view>
+    </view>
+  </view>
+
+  <view class="dimensions-section">
+    <view class="section-header">
+      <text class="section-title">认知维度</text>
+      <text class="section-count font-xs text-secondary">{{dimensions.length}}大维度 · 12项测试</text>
+    </view>
+    <view class="dimension-grid">
+      <view wx:for="{{dimensions}}" wx:key="key" class="dimension-card card" data-index="{{index}}" bindtap="onStartDimensionTest" hover-class="hover-active" hover-stay-time="200">
+        <view class="dimension-icon" style="background: {{item.color}}15;">
+          <image wx:if="{{item.iconType === 'image'}}" src="{{item.icon}}" mode="aspectFit" style="width: 48rpx; height: 48rpx;" />
+          <text wx:else>{{item.icon}}</text>
+        </view>
+        <view class="dimension-info">
+          <text class="dimension-label font-bold">{{item.label}}</text>
+          <text class="dimension-desc text-secondary">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="tip-section card">
+    <view class="tip-icon">💡</view>
+    <text class="tip-text">{{currentTip}}</text>
+  </view>
+
+  <view class="stats-section" wx:if="{{profile && profile.totalTests > 0}}">
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-value text-primary font-bold">{{profile.totalTests}}</text>
+        <text class="stat-label font-xs text-secondary">总测试次数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value text-accent font-bold">{{profile.bestIQ}}</text>
+        <text class="stat-label font-xs text-secondary">最佳脑力值</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value text-teal font-bold">{{profile.streakDays}}</text>
+        <text class="stat-label font-xs text-secondary">连续天数</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="pk-modal-mask" wx:if="{{showPKModal}}" bindtap="onClosePKModal"></view>
+  <view class="pk-modal {{showPKModal ? 'pk-modal-show' : ''}}" wx:if="{{showPKModal}}">
+    <view class="pk-modal-header">
+      <text class="pk-modal-title">⚔️ 脑力PK</text>
+      <view class="pk-modal-close" bindtap="onClosePKModal" hover-class="hover-active" hover-stay-time="200">✕</view>
+    </view>
+
+    <view class="pk-modal-section">
+      <text class="pk-section-label">选择PK类型</text>
+      <view class="pk-type-grid">
+        <view class="pk-type-card" bindtap="onPKStart" data-type="full" hover-class="hover-active" hover-stay-time="200">
+          <view class="pk-type-icon">🏆</view>
+          <text class="pk-type-name">完整测评PK</text>
+          <text class="pk-type-desc">12项测试 · 约12分钟</text>
+          <text class="pk-type-badge">可上榜</text>
+        </view>
+        <view class="pk-type-card" bindtap="onPKStart" data-type="quick" hover-class="hover-active" hover-stay-time="200">
+          <view class="pk-type-icon">⚡</view>
+          <text class="pk-type-name">快速测评PK</text>
+          <text class="pk-type-desc">6项测试 · 约6分钟</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="pk-modal-section">
+      <text class="pk-section-label">维度PK</text>
+      <view class="pk-dim-grid">
+        <view wx:for="{{dimensions}}" wx:key="key"
+          class="pk-dim-card {{selectedPKDimIndex === index ? 'pk-dim-selected' : ''}}"
+          style="{{selectedPKDimIndex === index ? 'border-color:' + item.color + ';background:' + item.color + '10' : ''}}"
+          data-index="{{index}}" bindtap="onPKDimSelect" hover-class="hover-active" hover-stay-time="200">
+          <view class="pk-dim-icon-wrap">
+            <image wx:if="{{item.iconType === 'image'}}" src="{{item.icon}}" mode="aspectFit" class="pk-dim-icon-img" />
+            <text wx:else class="pk-dim-icon">{{item.icon}}</text>
+          </view>
+          <text class="pk-dim-label">{{item.label}}</text>
+        </view>
+      </view>
+      <view class="pk-dim-start-btn {{selectedPKDimIndex >= 0 ? '' : 'pk-dim-start-disabled'}}"
+        bindtap="onPKStart" data-type="dimension" hover-class="{{selectedPKDimIndex >= 0 ? 'hover-active' : 'none'}}" hover-stay-time="200">
+        开始维度PK
+      </view>
+    </view>
+
+    <view class="pk-modal-section">
+      <text class="pk-section-label">题目设置</text>
+      <view class="pk-question-setting">
+        <radio-group bindchange="onPKSameQuestionsChange">
+          <label class="pk-radio-item">
+            <radio value="same" checked="{{pkSameQuestions}}" color="#E17055" />
+            <text class="pk-radio-text">相同题目PK</text>
+            <text class="pk-radio-desc">双方做同样的题</text>
+          </label>
+          <label class="pk-radio-item">
+            <radio value="random" checked="{{!pkSameQuestions}}" color="#E17055" />
+            <text class="pk-radio-text">随机题目PK</text>
+            <text class="pk-radio-desc">各自随机抽题</text>
+          </label>
+        </radio-group>
+      </view>
+    </view>
+  </view>
+</view>

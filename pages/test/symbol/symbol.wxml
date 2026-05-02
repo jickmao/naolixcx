@@ -1,0 +1,53 @@
+<view class="container">
+  <progress-bar percent="{{progress}}" color="#FD9644" height="8" showText="{{false}}" />
+
+  <view wx:if="{{phase === 'intro'}}" class="intro-section">
+    <view class="intro-icon">⚡</view>
+    <view class="intro-title">符号搜索测试</view>
+    <view class="intro-desc">判断目标符号是否出现在搜索组中</view>
+    <view class="intro-tips card">
+      <view class="tip-item">• 尽可能快速准确地作答</view>
+      <view class="tip-item">• 限时1分钟</view>
+      <view class="tip-item">• 答错会扣分，不确定选"否"</view>
+    </view>
+    <button class="btn-primary btn-block" bindtap="onStart">开始测试</button>
+  </view>
+
+  <view wx:if="{{phase === 'testing'}}" class="test-section">
+    <view class="test-header">
+      <view class="timer {{timeLeft <= 30 ? 'timer-warning' : ''}}">
+        ⏱ {{Math.floor(timeLeft / 60)}}:{{timeLeft % 60 < 10 ? '0' : ''}}{{timeLeft % 60}}
+      </view>
+      <text class="score-display">✓ {{score}} ✗ {{wrongCount}}</text>
+    </view>
+
+    <view class="symbol-card card-elevated">
+      <view class="target-section">
+        <text class="target-label">目标符号</text>
+        <view class="target-symbol">{{currentRound.target}}</view>
+      </view>
+
+      <view class="divider"></view>
+
+      <view class="search-section">
+        <text class="search-label">搜索组</text>
+        <view class="search-symbols">
+          <view wx:for="{{currentRound.searchSet}}" wx:key="index" class="search-symbol">
+            {{item}}
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="answer-buttons">
+      <view class="answer-btn btn-yes {{showFeedback && feedbackType === 'correct' ? 'btn-flash-green' : ''}} {{showFeedback && feedbackType === 'wrong' ? 'btn-flash-red' : ''}}" bindtap="onYes" hover-class="hover-active" hover-stay-time="200">
+        <text class="answer-icon">✓</text>
+        <text>有</text>
+      </view>
+      <view class="answer-btn btn-no {{showFeedback && feedbackType === 'correct' ? 'btn-flash-green' : ''}} {{showFeedback && feedbackType === 'wrong' ? 'btn-flash-red' : ''}}" bindtap="onNo" hover-class="hover-active" hover-stay-time="200">
+        <text class="answer-icon">✗</text>
+        <text>没有</text>
+      </view>
+    </view>
+  </view>
+</view>

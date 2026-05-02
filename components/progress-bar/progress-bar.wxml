@@ -1,0 +1,6 @@
+<view class="progress-wrapper">
+  <view class="progress-bg" style="height: {{height}}rpx; background-color: {{bgColor}}; border-radius: {{height}}rpx;">
+    <view class="progress-fill {{animated ? 'progress-animated' : ''}}" style="width: {{width}}; height: {{height}}rpx; background: linear-gradient(90deg, {{color}}, {{color}}cc); border-radius: {{height}}rpx;"></view>
+  </view>
+  <view wx:if="{{showText}}" class="progress-text" style="color: {{color}};">{{percent}}%</view>
+</view>

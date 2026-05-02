@@ -1,0 +1,47 @@
+<view class="container">
+  <progress-bar percent="{{progress}}" color="#00CEC9" height="8" showText="{{false}}" />
+
+  <view wx:if="{{phase === 'intro'}}" class="intro-section">
+    <view class="intro-icon">🧩</view>
+    <view class="intro-title">矩阵推理测试</view>
+    <view class="intro-desc">观察数字矩阵中的规律，找出缺失的数字</view>
+    <view class="intro-tips card">
+      <view class="tip-item">• 仔细观察行列关系</view>
+      <view class="tip-item">• 寻找加减乘除规律</view>
+      <view class="tip-item">• 共16题，每题限时8秒</view>
+    </view>
+    <button class="btn-primary btn-block" bindtap="onStart">开始测试</button>
+  </view>
+
+  <view wx:if="{{phase === 'testing'}}" class="test-section">
+    <view class="question-header">
+      <text class="badge badge-teal">第{{currentIndex + 1}}题</text>
+      <text class="font-xs text-secondary">得分: {{score}}</text>
+    </view>
+
+    <view class="matrix-display card-elevated" wx:if="{{questions[currentIndex]}}">
+      <view wx:for="{{questions[currentIndex].pattern}}" wx:for-item="row" wx:key="index" class="matrix-row">
+        <view wx:for="{{row}}" wx:for-item="cell" wx:key="index" class="matrix-cell {{cell === '?' ? 'cell-missing' : ''}}">
+          <text class="cell-text">{{cell}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="options-section" wx:if="{{questions[currentIndex]}}">
+      <text class="options-label">选择答案：</text>
+      <view class="options-grid">
+        <view wx:for="{{questions[currentIndex].options}}" wx:key="index"
+          class="option-btn {{selectedOption === index ? (isCorrect ? 'option-correct' : 'option-wrong') : ''}}"
+          data-index="{{index}}"
+          bindtap="onSelectOption"
+          hover-class="hover-active" hover-stay-time="200">
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{showFeedback}}" class="feedback-bar {{isCorrect ? 'feedback-correct' : 'feedback-wrong'}}">
+      <text>{{isCorrect ? '✅ 正确！' : '❌ 不正确'}}</text>
+    </view>
+  </view>
+</view>

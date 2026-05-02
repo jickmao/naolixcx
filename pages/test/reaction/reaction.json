@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "反应速度测试",
+  "usingComponents": {
+    "progress-bar": "../../../components/progress-bar/progress-bar"
+  }
+}

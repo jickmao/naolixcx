@@ -1,0 +1,164 @@
+.intro-section {
+  text-align: center;
+  padding: 60rpx 40rpx;
+}
+
+.intro-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.intro-title {
+  font-size: 40rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+
+.intro-desc {
+  font-size: 28rpx;
+  color: #636E72;
+  margin-bottom: 40rpx;
+}
+
+.intro-detail {
+  text-align: left;
+  margin-bottom: 40rpx;
+}
+
+.tip-item {
+  font-size: 26rpx;
+  color: #636E72;
+  margin-bottom: 12rpx;
+}
+
+.test-section {
+  padding: 40rpx;
+}
+
+.test-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30rpx;
+}
+
+.time-left {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #E17055;
+}
+
+.score {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #6C5CE7;
+}
+
+.target-area {
+  text-align: center;
+  padding: 30rpx;
+  background: linear-gradient(135deg, #6C5CE715, #00CEC915);
+  border-radius: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.target-label {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #6C5CE7;
+  margin-bottom: 16rpx;
+}
+
+.target-card {
+  background: #fff;
+  border: 4rpx solid #6C5CE7;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.reference-label {
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2D3436;
+  margin-bottom: 20rpx;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+  margin-bottom: 40rpx;
+}
+
+.card-item {
+  background: #fff;
+  border: 4rpx solid #E8E8E8;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200rpx;
+}
+
+.card-item.highlight {
+  border-color: #00CEC9;
+  background: #00CEC915;
+}
+
+.card-item.selected {
+  border-color: #FF6B6B;
+  background: #FF6B6B15;
+}
+
+.card-shapes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  justify-content: center;
+}
+
+.card-shape {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.circle {
+  border-radius: 50%;
+}
+
+.square {
+  border-radius: 8rpx;
+}
+
+.diamond {
+  transform: rotate(45deg);
+  border-radius: 4rpx;
+}
+
+.triangle {
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+  border-left: 20rpx solid transparent;
+  border-right: 20rpx solid transparent;
+  border-bottom: 40rpx solid;
+}
+
+.red { background: #FF6B6B; }
+.blue { background: #4ECDC4; }
+.green { background: #45B7D1; }
+.orange { background: #FD9644; }
+
+.feedback-text {
+  text-align: center;
+  font-size: 36rpx;
+  font-weight: 600;
+  margin-bottom: 40rpx;
+  color: #00CEC9;
+}

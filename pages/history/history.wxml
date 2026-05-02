@@ -1,0 +1,123 @@
+<view class="container">
+  <view wx:if="{{isEmpty}}" class="empty-state">
+    <view class="empty-icon">📋</view>
+    <text class="empty-text">暂无测评记录</text>
+    <text class="empty-sub font-xs text-secondary">完成一次测评后，记录将出现在这里</text>
+  </view>
+
+  <view wx:if="{{!isEmpty}}">
+    <!-- 折线图趋势 -->
+    <view class="trend-section card" wx:if="{{iqTrend.length > 1}}">
+      <view class="section-title">脑力值趋势（最近10次）</view>
+      <view class="line-chart-container">
+        <canvas type="2d" id="trendCanvas" class="line-chart"></canvas>
+      </view>
+      <view class="trend-dates">
+        <text wx:for="{{iqTrend}}" wx:key="index" class="trend-date font-xs text-secondary">{{item.date}}</text>
+      </view>
+    </view>
+
+    <!-- 视图切换 -->
+    <view class="view-switcher">
+      <view class="switch-item {{viewMode === 'year' ? 'active' : ''}}" data-mode="year" bindtap="onSwitchMode">按年</view>
+      <view class="switch-item {{viewMode === 'month' ? 'active' : ''}}" data-mode="month" bindtap="onSwitchMode">按月</view>
+      <view class="switch-item {{viewMode === 'day' ? 'active' : ''}}" data-mode="day" bindtap="onSwitchMode">按日</view>
+    </view>
+
+    <!-- 面包屑导航 -->
+    <view class="breadcrumb" wx:if="{{breadcrumb.length > 0}}">
+      <text class="breadcrumb-item" bindtap="onBreadcrumbTap" data-mode="root">全部</text>
+      <text wx:for="{{breadcrumb}}" wx:key="index" class="breadcrumb-separator">/</text>
+      <text wx:for="{{breadcrumb}}" wx:key="index" class="breadcrumb-item" bindtap="onBreadcrumbTap" data-mode="{{item.mode}}" data-value="{{item.value}}">{{item.label}}</text>
+    </view>
+
+    <!-- 年/月统计列表 -->
+    <view wx:if="{{viewMode !== 'day'}}">
+      <view class="section-title">{{viewMode === 'year' ? '年度统计' : '月度统计'}}</view>
+      <view wx:for="{{statsData}}" wx:key="key" class="stats-card card" data-index="{{index}}" bindtap="onStatItemTap" hover-class="hover-active" hover-stay-time="200">
+        <view class="stats-header">
+          <text class="stats-date font-bold">{{item.label}}</text>
+          <text class="stats-count font-xs text-secondary">{{item.count}}次测试</text>
+        </view>
+        <view class="stats-body">
+          <view class="stats-item">
+            <text class="stats-item-label font-xs text-secondary">平均脑力值</text>
+            <text class="stats-item-value font-bold text-primary">{{item.average}}</text>
+          </view>
+          <view class="stats-item">
+            <text class="stats-item-label font-xs text-secondary">最低</text>
+            <text class="stats-item-value font-bold" style="color: #FD79A8;">{{item.min}}</text>
+          </view>
+          <view class="stats-item">
+            <text class="stats-item-label font-xs text-secondary">最高</text>
+            <text class="stats-item-value font-bold text-teal">{{item.max}}</text>
+          </view>
+          <view class="stats-item">
+            <text class="stats-item-label font-xs text-secondary">总耗时</text>
+            <text class="stats-item-value font-bold">{{item.totalTimeStr}}</text>
+          </view>
+        </view>
+        <view class="stats-arrow">›</view>
+      </view>
+    </view>
+
+    <!-- 日统计：显示每日测试数据列表 -->
+    <view wx:if="{{viewMode === 'day'}}">
+      <view class="section-title">每日测试记录</view>
+      <view wx:for="{{dailyRecords}}" wx:key="date" class="daily-card card">
+        <!-- 每日统计摘要 -->
+        <view class="daily-header" data-date="{{item.date}}" bindtap="onToggleDaily">
+          <view class="daily-date">
+            <text class="daily-day font-bold">{{item.dayLabel}}</text>
+            <text class="daily-weekday font-xs text-secondary">{{item.weekday}}</text>
+          </view>
+          <view class="daily-summary">
+            <text class="daily-count font-xs text-secondary">{{item.records.length}}次测试</text>
+          </view>
+          <text class="daily-toggle">{{item.expanded ? '▼' : '▶'}}</text>
+        </view>
+        
+        <!-- 每日统计数据 -->
+        <view class="daily-stats">
+          <view class="daily-stat-item">
+            <text class="daily-stat-label font-xs text-secondary">平均</text>
+            <text class="daily-stat-value font-bold text-primary">{{item.average}}</text>
+          </view>
+          <view class="daily-stat-item">
+            <text class="daily-stat-label font-xs text-secondary">最低</text>
+            <text class="daily-stat-value font-bold" style="color: #FD79A8;">{{item.min}}</text>
+          </view>
+          <view class="daily-stat-item">
+            <text class="daily-stat-label font-xs text-secondary">最高</text>
+            <text class="daily-stat-value font-bold text-teal">{{item.max}}</text>
+          </view>
+          <view class="daily-stat-item">
+            <text class="daily-stat-label font-xs text-secondary">总耗时</text>
+            <text class="daily-stat-value font-bold">{{item.totalTimeStr}}</text>
+          </view>
+        </view>
+        
+        <!-- 展开的测试记录列表 -->
+        <view wx:if="{{item.expanded}}" class="daily-records">
+          <view wx:for="{{item.records}}" wx:for-item="record" wx:key="id" class="record-item" data-id="{{record.id}}" bindtap="onViewDetail" hover-class="hover-active" hover-stay-time="200">
+            <view class="record-info">
+              <text class="record-time font-xs text-secondary">{{record.timeStr}}</text>
+              <text class="record-mode font-xs text-secondary">{{record.modeText}}</text>
+            </view>
+            <view class="record-score">
+              <text class="record-iq font-bold" style="color: {{record.iqLevel.color}};">{{record.displayScore}}</text>
+              <text class="record-level font-xs" style="color: {{record.iqLevel.color}};">{{record.iqLevel.label}}</text>
+            </view>
+            <view class="record-duration">
+              <text class="font-xs text-secondary">{{record.durationStr}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="clear-section">
+      <button class="btn-secondary btn-block" bindtap="onClearAll">清空所有记录</button>
+    </view>
+  </view>
+</view>

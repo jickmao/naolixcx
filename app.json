@@ -1,0 +1,53 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/test/test",
+    "pages/test/digit/digit",
+    "pages/test/matrix/matrix",
+    "pages/test/symbol/symbol",
+    "pages/test/arithmetic/arithmetic",
+    "pages/test/similarity/similarity",
+    "pages/test/vocabulary/vocabulary",
+    "pages/test/reaction/reaction",
+    "pages/test/gridspan/gridspan",
+    "pages/test/twentyfour/twentyfour",
+    "pages/test/imgmatch/imgmatch",
+    "pages/test/direction/direction",
+    "pages/test/spatial/spatial",
+    "pages/result/result",
+    "pages/history/history",
+    "pages/profile/profile"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#6C5CE7",
+    "navigationBarTitleText": "智趣测评",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#6C5CE7",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/test/test",
+        "text": "测试"
+      },
+      {
+        "pagePath": "pages/history/history",
+        "text": "记录"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

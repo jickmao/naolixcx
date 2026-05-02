@@ -1,0 +1,44 @@
+<view class="container">
+  <progress-bar percent="{{progress}}" color="#FD79A8" height="8" showText="{{false}}" />
+
+  <view wx:if="{{phase === 'intro'}}" class="intro-section">
+    <view class="intro-icon">🔢</view>
+    <view class="intro-title">心算挑战</view>
+    <view class="intro-desc">在限定时间内完成心算题目</view>
+    <view class="intro-tips card">
+      <view class="tip-item">• 限时1分钟</view>
+      <view class="tip-item">• 难度逐渐递增</view>
+      <view class="tip-item">• 包含加减乘除运算</view>
+    </view>
+    <button class="btn-primary btn-block" bindtap="onStart">开始测试</button>
+  </view>
+
+  <view wx:if="{{phase === 'testing'}}" class="test-section">
+    <view class="question-header">
+      <text class="badge badge-pink">第{{currentIndex + 1}}题</text>
+      <view class="timer-mini {{showTimeWarning ? 'timer-warning' : ''}}">{{timeLeft}}s</view>
+    </view>
+    
+    <view wx:if="{{showTimeWarning}}" class="time-warning-bar">
+      <text>⏰ 时间紧迫！</text>
+    </view>
+
+    <view class="question-card card-elevated">
+      <text class="question-text">{{currentQuestion.question}} = ?</text>
+    </view>
+
+    <view class="options-grid">
+      <view wx:for="{{currentQuestion.options}}" wx:key="index"
+        class="option-btn {{selectedOption === index ? (isCorrect ? 'option-correct' : 'option-wrong') : ''}}"
+        data-index="{{index}}"
+        bindtap="onSelectOption"
+        hover-class="hover-active" hover-stay-time="200">
+        {{item}}
+      </view>
+    </view>
+
+    <view wx:if="{{showFeedback}}" class="feedback-bar {{isCorrect ? 'feedback-correct' : 'feedback-wrong'}}">
+      <text>{{isCorrect ? '✅ 正确！' : '❌ 答案是 ' + currentQuestion.answer}}</text>
+    </view>
+  </view>
+</view>

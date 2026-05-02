@@ -1,0 +1,176 @@
+.intro-section {
+  text-align: center;
+  padding: 60rpx 20rpx;
+}
+
+.intro-icon {
+  font-size: 100rpx;
+  margin-bottom: 20rpx;
+}
+
+.intro-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #2D3436;
+  margin-bottom: 16rpx;
+}
+
+.intro-desc {
+  font-size: 28rpx;
+  color: #636E72;
+  margin-bottom: 40rpx;
+  line-height: 1.6;
+}
+
+.intro-modes {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 40rpx;
+}
+
+.mode-card {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 16rpx;
+}
+
+.mode-label {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #FD79A8;
+  margin-bottom: 8rpx;
+}
+
+.mode-desc-text {
+  font-size: 22rpx;
+  color: #636E72;
+}
+
+.display-section {
+  text-align: center;
+  padding: 80rpx 20rpx;
+}
+
+.mode-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  margin-bottom: 40rpx;
+}
+
+.number-display {
+  height: 200rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30rpx;
+}
+
+.current-number {
+  font-size: 140rpx;
+  font-weight: 800;
+  color: #6C5CE7;
+  line-height: 1;
+}
+
+.number-placeholder {
+  font-size: 80rpx;
+  color: #DDD;
+}
+
+.display-progress {
+  margin-top: 20rpx;
+}
+
+.input-section {
+  padding: 20rpx;
+}
+
+.input-display {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  text-align: center;
+  height: 120rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 20rpx rgba(108, 92, 231, 0.08);
+  box-sizing: border-box;
+}
+
+.input-text {
+  font-size: 48rpx;
+  font-weight: 700;
+  letter-spacing: 16rpx;
+  color: #2D3436;
+  line-height: 1;
+}
+
+.input-text.placeholder {
+  font-size: 28rpx;
+  color: #B2BEC3;
+  letter-spacing: 2rpx;
+}
+
+.numpad {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.numpad-row {
+  display: flex;
+  gap: 12rpx;
+}
+
+.numpad-key {
+  flex: 1;
+  height: 90rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 16rpx;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #2D3436;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+  transition: transform 0.1s;
+}
+
+.numpad-delete {
+  color: #E17055;
+}
+
+.numpad-submit {
+  color: #6C5CE7;
+  font-weight: 700;
+}
+
+.feedback-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.9);
+  z-index: 100;
+}
+
+.feedback-icon {
+  font-size: 100rpx;
+  margin-bottom: 20rpx;
+}
+
+.feedback-text {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #2D3436;
+}

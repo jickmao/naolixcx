@@ -1,0 +1,38 @@
+<view class="container">
+  <progress-bar percent="{{progress}}" color="#6C5CE7" height="8" showText="{{false}}" />
+
+  <view wx:if="{{phase === 'intro'}}" class="intro-section">
+    <view class="intro-icon">💬</view>
+    <view class="intro-title">相似性判断</view>
+    <view class="intro-desc">判断两个事物之间的共同点，选择最本质的相似之处</view>
+    <view class="intro-tips card">
+      <view class="tip-item">• 选择最本质、最抽象的共同点</view>
+      <view class="tip-item">• 越本质的答案得分越高</view>
+      <view class="tip-item">• 共15题，限时1.5分钟</view>
+    </view>
+    <button class="btn-primary btn-block" bindtap="onStart">开始测试</button>
+  </view>
+
+  <view wx:if="{{phase === 'testing'}}" class="test-section">
+    <view class="question-header">
+      <text class="badge badge-purple">第{{currentIndex + 1}}题</text>
+      <text class="font-xs text-secondary">得分: {{score}}</text>
+    </view>
+
+    <view class="pair-card card-elevated">
+      <text class="pair-text">{{questions[currentIndex].pair}}</text>
+      <text class="pair-question">以上两者的共同点是？</text>
+    </view>
+
+    <view class="options-list">
+      <view wx:for="{{questions[currentIndex].options}}" wx:key="index"
+        class="option-item {{selectedOption === index ? 'option-selected' : ''}}"
+        data-index="{{index}}"
+        bindtap="onSelectOption"
+        hover-class="hover-active" hover-stay-time="200">
+        <view class="option-marker">{{['A','B','C','D'][index]}}</view>
+        <text class="option-text">{{item}}</text>
+      </view>
+    </view>
+  </view>
+</view>

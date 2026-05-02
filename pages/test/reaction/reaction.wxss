@@ -1,0 +1,135 @@
+.intro-section {
+  text-align: center;
+  padding: 60rpx 40rpx;
+}
+
+.intro-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.intro-title {
+  font-size: 40rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+
+.intro-desc {
+  font-size: 28rpx;
+  color: #636E72;
+  margin-bottom: 40rpx;
+}
+
+.intro-detail {
+  text-align: left;
+  margin-bottom: 40rpx;
+}
+
+.tip-item {
+  font-size: 26rpx;
+  color: #636E72;
+  margin-bottom: 12rpx;
+}
+
+.test-section {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.test-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 20rpx 40rpx;
+  background: #fff;
+}
+
+.trial-count {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.average-time {
+  font-size: 26rpx;
+  color: #6C5CE7;
+}
+
+.reaction-area {
+  flex: 1;
+  position: relative;
+  background: #F8F9FA;
+}
+
+.shape {
+  position: absolute;
+  transition: none;
+}
+
+.circle {
+  border-radius: 50%;
+}
+
+.square {
+  border-radius: 12rpx;
+}
+
+.triangle {
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+  border-left: 40rpx solid transparent;
+  border-right: 40rpx solid transparent;
+  border-bottom: 80rpx solid;
+}
+
+.diamond {
+  transform: rotate(45deg);
+  border-radius: 8rpx;
+}
+
+.star {
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.waiting-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 36rpx;
+  color: #B2BEC3;
+}
+
+.feedback-area {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  background: rgba(255,255,255,0.95);
+  padding: 40rpx 60rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.1);
+}
+
+.feedback-area.timeout {
+  background: rgba(255, 107, 107, 0.1);
+}
+
+.feedback-time {
+  font-size: 60rpx;
+  font-weight: 700;
+  color: #00CEC9;
+  display: block;
+}
+
+.feedback-area.timeout .feedback-time {
+  color: #FF6B6B;
+}
+
+.feedback-label {
+  font-size: 28rpx;
+  color: #636E72;
+  margin-top: 8rpx;
+  display: block;
+}

@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "progress-bar": "/components/progress-bar/progress-bar"
+  },
+  "navigationBarTitleText": "矩阵推理测试"
+}

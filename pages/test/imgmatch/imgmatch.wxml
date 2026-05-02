@@ -1,0 +1,37 @@
+<view class="container">
+  <view wx:if="{{phase === 'intro'}}" class="intro-section">
+    <view class="intro-icon">🖼️</view>
+    <view class="intro-title">图片识别</view>
+    <view class="intro-desc">判断两张图片是否相同</view>
+    <view class="intro-detail">
+      <view class="tip-item">• 限时1分钟</view>
+      <view class="tip-item">• 每张图片呈现0.8秒</view>
+      <view class="tip-item">• 间隔0.2秒</view>
+      <view class="tip-item">• 反应窗口1秒</view>
+    </view>
+    <button class="btn-primary btn-block" bindtap="onStart">开始测试</button>
+  </view>
+
+  <view wx:if="{{phase === 'test'}}" class="test-section">
+    <view class="test-header">
+      <text class="trial-count">{{currentTrial + 1}} / {{totalTrials}}</text>
+      <text class="score">对{{score}} 错{{wrongCount}}</text>
+    </view>
+
+    <view class="image-display">
+      <view wx:if="{{showImage}}" class="shape {{currentImage.shape}} {{currentImage.color}}" style="width: {{currentImage.size}}rpx; height: {{currentImage.shape === 'triangle' ? 'auto' : currentImage.size + 'rpx'}};"></view>
+      <view wx:else class="placeholder">+</view>
+    </view>
+
+    <view class="feedback-text" wx:if="{{feedback}}">{{feedback}}</view>
+
+    <view class="button-area" wx:if="{{showButtons}}">
+      <view class="answer-btn btn-same" data-answer="same" bindtap="onAnswer">
+        <text class="btn-label">相同</text>
+      </view>
+      <view class="answer-btn btn-different" data-answer="different" bindtap="onAnswer">
+        <text class="btn-label">不同</text>
+      </view>
+    </view>
+  </view>
+</view>

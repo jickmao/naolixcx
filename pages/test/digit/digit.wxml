@@ -1,0 +1,74 @@
+<view class="container">
+  <progress-bar percent="{{progress}}" color="#FD79A8" height="8" showText="{{false}}" />
+
+  <view wx:if="{{phase === 'intro'}}" class="intro-section">
+    <view class="intro-icon">🧠</view>
+    <view class="intro-title">数字广度测试</view>
+    <view class="intro-desc">记住屏幕上依次出现的数字，然后按顺序输入</view>
+    <view class="intro-modes">
+      <view class="mode-card card">
+        <view class="mode-label">顺背</view>
+        <view class="mode-desc-text">按原始顺序输入数字</view>
+      </view>
+      <view class="mode-card card">
+        <view class="mode-label">倒背</view>
+        <view class="mode-desc-text">按逆序输入数字</view>
+      </view>
+    </view>
+    <view class="tip-item">• 限时1分钟，共16题</view>
+    <button class="btn-primary btn-block" bindtap="onStart">开始测试</button>
+  </view>
+
+  <view wx:if="{{phase === 'display'}}" class="display-section">
+    <view class="mode-indicator">
+      <text class="badge badge-pink">{{mode === 'forward' ? '顺背' : '倒背'}}</text>
+      <text class="font-xs text-secondary">{{currentLength}}位数字</text>
+    </view>
+    <view class="number-display">
+      <view wx:if="{{showNumber}}" class="current-number animate-pulse">{{currentNumber}}</view>
+      <view wx:else class="number-placeholder">·</view>
+    </view>
+    <view class="display-progress">
+      <text class="font-xs text-secondary">第{{displayIndex + 1}}/{{currentLength}}位</text>
+    </view>
+  </view>
+
+  <view wx:if="{{phase === 'input'}}" class="input-section">
+    <view class="mode-indicator">
+      <text class="badge badge-pink">{{mode === 'forward' ? '顺背' : '倒背'}}</text>
+      <view class="timer-mini {{timeLeft <= 2 ? 'timer-warning' : ''}}">{{timeLeft}}s</view>
+    </view>
+    <view class="input-display">
+      <text class="input-text {{userInput.length > 0 ? '' : 'placeholder'}}">
+        {{userInput.length > 0 ? userInput : (mode === 'forward' ? '请按顺序输入' : '请按逆序输入')}}
+      </text>
+    </view>
+    <view class="numpad">
+      <view class="numpad-row">
+        <view class="numpad-key" data-num="1" bindtap="onNumberInput" hover-class="hover-active" hover-stay-time="200">1</view>
+        <view class="numpad-key" data-num="2" bindtap="onNumberInput" hover-class="hover-active" hover-stay-time="200">2</view>
+        <view class="numpad-key" data-num="3" bindtap="onNumberInput" hover-class="hover-active" hover-stay-time="200">3</view>
+      </view>
+      <view class="numpad-row">
+        <view class="numpad-key" data-num="4" bindtap="onNumberInput" hover-class="hover-active" hover-stay-time="200">4</view>
+        <view class="numpad-key" data-num="5" bindtap="onNumberInput" hover-class="hover-active" hover-stay-time="200">5</view>
+        <view class="numpad-key" data-num="6" bindtap="onNumberInput" hover-class="hover-active" hover-stay-time="200">6</view>
+      </view>
+      <view class="numpad-row">
+        <view class="numpad-key" data-num="7" bindtap="onNumberInput" hover-class="hover-active" hover-stay-time="200">7</view>
+        <view class="numpad-key" data-num="8" bindtap="onNumberInput" hover-class="hover-active" hover-stay-time="200">8</view>
+        <view class="numpad-key" data-num="9" bindtap="onNumberInput" hover-class="hover-active" hover-stay-time="200">9</view>
+      </view>
+      <view class="numpad-row">
+        <view class="numpad-key numpad-delete" bindtap="onDeleteInput" hover-class="hover-active" hover-stay-time="200">⌫</view>
+        <view class="numpad-key" data-num="0" bindtap="onNumberInput" hover-class="hover-active" hover-stay-time="200">0</view>
+        <view class="numpad-key numpad-submit" bindtap="onSubmitInput" hover-class="hover-active" hover-stay-time="200">✓</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showFeedback}}" class="feedback-overlay">
+    <view class="feedback-icon">{{isCorrect ? '✅' : '❌'}}</view>
+    <view class="feedback-text">{{isCorrect ? '正确！' : '不正确'}}</view>
+  </view>
+</view>

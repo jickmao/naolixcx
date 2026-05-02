@@ -1,0 +1,26 @@
+.progress-wrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.progress-bg {
+  flex: 1;
+  overflow: hidden;
+}
+
+.progress-fill {
+  transition: width 0.6s ease;
+}
+
+.progress-animated {
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.progress-text {
+  margin-left: 16rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  min-width: 80rpx;
+  text-align: right;
+}
